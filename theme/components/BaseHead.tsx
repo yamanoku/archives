@@ -12,11 +12,11 @@ type HeadProps = {
 function ogImageUrl(page: BasePageProps): string {
   const url = normalizeUrl(page.url);
   if (url === '/') {
-    return `${SITE_URL}/ogp-image.png`;
+    return `${SITE_URL}/og-image-archives.png`;
   }
   const slug = slugFromPage(page);
   if (slug === '404') {
-    return `${SITE_URL}/ogp-image.png`;
+    return `${SITE_URL}/og-image-archives.png`;
   }
   return `${SITE_URL}/og-images/${slug}.png`;
 }
