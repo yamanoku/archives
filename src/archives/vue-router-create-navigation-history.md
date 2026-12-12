@@ -1,6 +1,6 @@
 ---
-title: "Vue RouterのNavigation APIサポートと最近のフレームワーク対応状況"
-description: "Vue RouterのNavigation APIサポートと最近のフレームワーク対応状況について紹介します。"
+title: 'Vue RouterのNavigation APIサポートと最近のフレームワーク対応状況'
+description: 'Vue RouterのNavigation APIサポートと最近のフレームワーク対応状況について紹介します。'
 author: yamanoku
 date: 2026-12-12
 source: zenn.com
@@ -32,18 +32,16 @@ https://x.com/posva/status/2131069242925633751
 `vue-router/experimental` からexportされる履歴操作アダプタで `createRouter()` に設定できます。
 
 ```ts
-import { createRouter, createWebHistory, type RouterHistory } from 'vue-router'
-import { createNavigationHistory } from 'vue-router/experimental'
+import { createRouter, createWebHistory, type RouterHistory } from 'vue-router';
+import { createNavigationHistory } from 'vue-router/experimental';
 
 const history = (
-  'navigation' in window
-    ? createNavigationHistory()
-    : createWebHistory()
-) as RouterHistory
+  'navigation' in window ? createNavigationHistory() : createWebHistory()
+) as RouterHistory;
 
 export const router = createRouter({
   history,
-})
+});
 ```
 
 戻り値の型は `EXPERIMENTAL_RouterHistory` です。
@@ -65,7 +63,6 @@ https://github.com/vuejs/router/blob/v5.7.0/packages/router/src/history/common.t
 
 https://github.com/vuejs/router/blob/v5.7.0/packages/router/src/history/navigation.ts
 
-
 ## 基本的な挙動
 
 E2E上では、次の挙動がテストされています。
@@ -82,23 +79,23 @@ stateの置き場所だけ、History APIと違う点があります。`{ path: '
 
 `createNavigationHistory()` と、これまで使われてきた `createWebHistory()` との違いをまとめます。
 
-| | `createWebHistory` | `createNavigationHistory` |
-| --- | --- | --- |
-| Web API | History API | Navigation API |
-| stateの場所 | `history.state` | `navigation.currentEntry.getState()`。`history.state` は `null` |
-| ハッシュルーティング | `createWebHashHistory()` で使用できる | 使用できない |
+|                      | `createWebHistory`                    | `createNavigationHistory`                                       |
+| -------------------- | ------------------------------------- | --------------------------------------------------------------- |
+| Web API              | History API                           | Navigation API                                                  |
+| stateの場所          | `history.state`                       | `navigation.currentEntry.getState()`。`history.state` は `null` |
+| ハッシュルーティング | `createWebHashHistory()` で使用できる | 使用できない                                                    |
 
 ルーターから呼ぶ `push` や `replace`、`go` は同じ動作を実現していますが、内部のAPI処理は異なります。
 
-| 操作 | `createWebHistory` | `createNavigationHistory` |
-| --- | --- | --- |
-| `push` | 現在のエントリに `forward` を書いてから `pushState` | `navigate()` に `history: 'push'` |
-| `replace` | `replaceState`。`position` は維持 | URLが変わるなら `history: 'replace'`。<br>同じURLで `state` だけなら `updateCurrentEntry()` |
-| `go` | 常に `history.go()` | 同一オリジンの履歴内は `traverseTo()`。<br>範囲外と `go(0)` は `history.go()` |
-| ブラウザの戻る・進む | `popstate` | `currententrychange` |
-| ハッシュだけ | `state` の無い `popstate` を受け、`replace` で付け直す | `hashChange` |
-| 失敗 | `pushState` が例外なら `location.assign()` か `replace()` | `committed` が `AbortError` 以外なら `location.assign()` か `replace()` |
-| ナビゲーションガード拒否時の復元 | `popstate` を一時停止 | 対象エントリの `key` で一時停止 |
+| 操作                             | `createWebHistory`                                        | `createNavigationHistory`                                                                   |
+| -------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `push`                           | 現在のエントリに `forward` を書いてから `pushState`       | `navigate()` に `history: 'push'`                                                           |
+| `replace`                        | `replaceState`。`position` は維持                         | URLが変わるなら `history: 'replace'`。<br>同じURLで `state` だけなら `updateCurrentEntry()` |
+| `go`                             | 常に `history.go()`                                       | 同一オリジンの履歴内は `traverseTo()`。<br>範囲外と `go(0)` は `history.go()`               |
+| ブラウザの戻る・進む             | `popstate`                                                | `currententrychange`                                                                        |
+| ハッシュだけ                     | `state` の無い `popstate` を受け、`replace` で付け直す    | `hashChange`                                                                                |
+| 失敗                             | `pushState` が例外なら `location.assign()` か `replace()` | `committed` が `AbortError` 以外なら `location.assign()` か `replace()`                     |
+| ナビゲーションガード拒否時の復元 | `popstate` を一時停止                                     | 対象エントリの `key` で一時停止                                                             |
 
 ナビゲーションガード拒否時の復元については、`go(delta, false)` によって移動処理を一時停止している間に別のナビゲーションが発生すると、URLとルーターとの状態がずれてしまうというコメントがあります。WebKitでは中断され、ChromiumとFirefoxでは遅れてコミットされ、ブラウザ間で挙動が一致しないため現在はpause/resumeで擬似的に対処していると書かれています。
 
@@ -122,14 +119,14 @@ https://github.com/vuejs/router/blob/v5.7.0/packages/router/src/history/navigati
 
 2026/12/12時点で各フレームワークのNavigation API対応状況をまとめます。
 
-| フレームワーク | Navigation APIの対応状況 |
-| --- | --- |
-| Angular | `withExperimentalPlatformNavigation()` として実装 |
-| Remix 3 | クライアント側の遷移実装で使用中。 |
-| React Router | 議論のみ。本体の履歴実装には未採用 |
-| Next.js | 履歴の更新はHistory APIのまま。取りこぼした戻る操作の検知にだけ使用 |
-| SvelteKit | 2022年に将来の採用へ言及。履歴の実装はHistory APIのまま |
-| Nuxt | 未定。独自対応は見当たらない |
+| フレームワーク | Navigation APIの対応状況                                            |
+| -------------- | ------------------------------------------------------------------- |
+| Angular        | `withExperimentalPlatformNavigation()` として実装                   |
+| Remix 3        | クライアント側の遷移実装で使用中。                                  |
+| React Router   | 議論のみ。本体の履歴実装には未採用                                  |
+| Next.js        | 履歴の更新はHistory APIのまま。取りこぼした戻る操作の検知にだけ使用 |
+| SvelteKit      | 2022年に将来の採用へ言及。履歴の実装はHistory APIのまま             |
+| Nuxt           | 未定。独自対応は見当たらない                                        |
 
 ### Angular
 
