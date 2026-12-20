@@ -43,11 +43,9 @@ TypeScript 7.1をプロジェクトの `typescript` にする場合は、パッ�
 npm install --save-dev typescript@^7.1 @sveltejs/ts-content-mapper
 ```
 
-```json:tsconfig.json
+```json
 {
-  "contentMappers": [
-    { "package": "@sveltejs/ts-content-mapper" },
-  ]
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
 }
 ```
 
@@ -72,11 +70,9 @@ tsrsはTypeScript 7のコンパイラをRustへ移植したもので、`tsc` の
 npm install --save-dev svelte-check tsrs @sveltejs/ts-content-mapper
 ```
 
-```json:tsconfig.json
+```json
 {
-  "contentMappers": [
-    { "package": "@sveltejs/ts-content-mapper" }
-  ]
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
 }
 ```
 
