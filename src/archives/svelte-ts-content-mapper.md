@@ -1,6 +1,6 @@
 ---
-title: "@sveltejs/ts-content-mapperでSvelteをTypeScript 7.1で型チェックする"
-description: "@sveltejs/ts-content-mapperでSvelteをTypeScript 7.1で型チェックができるようになった話です"
+title: '@sveltejs/ts-content-mapperでSvelteをTypeScript 7.1で型チェックする'
+description: '@sveltejs/ts-content-mapperでSvelteをTypeScript 7.1で型チェックができるようになった話です'
 date: 2026-12-21
 author: yamanoku
 source: qiita.com
