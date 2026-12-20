@@ -43,7 +43,7 @@ TypeScript 7.1をプロジェクトの `typescript` にする場合は、パッ�
 npm install --save-dev typescript@^7.1 @sveltejs/ts-content-mapper
 ```
 
-```tsconfig.json
+```json:tsconfig.json
 {
   "contentMappers": [
     { "package": "@sveltejs/ts-content-mapper" },
@@ -72,7 +72,7 @@ tsrsはTypeScript 7のコンパイラをRustへ移植したもので、`tsc` の
 npm install --save-dev svelte-check tsrs @sveltejs/ts-content-mapper
 ```
 
-```tsconfig.json
+```json:tsconfig.json
 {
   "contentMappers": [
     { "package": "@sveltejs/ts-content-mapper" }
@@ -90,14 +90,6 @@ ANDPADの計測では、Content Mapperを揃えたまま型チェッカーだけ
 
 ## 関連資料
 
-https://speakerdeck.com/uhyo/content-mapper-api-no-ouyou-rei-css-modules-gengo-fairu
-
-https://ashunar0.dev/posts/typescript-content-mapper/
-
-https://zenn.dev/studio/articles/vue-typecheck-vize-tsrs
-
-https://tech.andpad.co.jp/entry/2026/11/30/100000
-
-https://digital.lixil.com/tech/entry/2026/12/14/170000
-
-https://speakerdeck.com/yamanoku/understanding-content-mappers-in-5-min
+- [Content Mapper APIの応用例～CSS Modules、言語ファイル～ by uhyo - Speaker Deck](https://speakerdeck.com/uhyo/content-mapper-api-no-ouyou-rei-css-modules-gengo-fairu)
+- [TypeScript 7.1 の content mapper で、.vue も .astro も tsc だけで型チェックできる！ | ashunar0](https://ashunar0.dev/posts/typescript-content-mapper/)
+- [5分でContent Mappersを完全に理解する by yamanoku - Speaker Deck](https://speakerdeck.com/yamanoku/understanding-content-mappers-in-5-min)
