@@ -6,6 +6,7 @@
 .
 |-- README.md ... 仕様書
 |-- generateOgImage.mjs ... 実行ファイル
+|-- checkAddedOgImages.mjs ... 追加記事のOG画像有無チェック
 |-- template.html ... OGP画像用のテンプレートファイル
 `-- lib/ ... ライブラリディレクトリ
     `-- tests/ ... テストディレクトリ
@@ -54,3 +55,18 @@ npm run generateOgImage
 Node.jsのテストランナーを活用しています。
 
 スナップショットテストを行うため `--experimental-test-snapshots` オプションを使用しています。v22.3.0以降で使用可能です。
+
+## 追加記事のOG画像チェック
+
+`CI Check` の `check` のあと、`og-image` ジョブが追加された記事に対応する PNG がコミットされているかを見る。ローカルでは:
+
+```bash
+npm run checkAddedOgImage
+```
+
+`BASE_SHA` と `HEAD_SHA`（または第1・第2引数）で比較範囲を指定する。未指定の `HEAD_SHA` は `HEAD`。
+
+1. 比較範囲で `src/archives/` 直下に追加・リネームされた `.md` を取る
+1. `index.md` と `404.md` は対象外
+1. 対応する `public/og-images/<記事名>.png` が比較先のコミットに無ければ失敗する
+1. 未生成なら `npm run generateOgImage` で作ってコミットする
