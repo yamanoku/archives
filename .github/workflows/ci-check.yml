@@ -1,16 +1,45 @@
 name: CI Check
 
+# main への push では走らせない。確認は main 向け pull request だけで行う。
 on:
   pull_request:
     branches:
       - main
-  push:
-    branches:
-      - main
+
+permissions:
+  contents: read
+  pull-requests: read
 
 jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-22.04
+    outputs:
+      archives: ${{ steps.filter.outputs.archives }}
+      others: ${{ steps.filter.outputs.others }}
+      added_archives: ${{ steps.filter.outputs.added_archives }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - name: Classify changed files
+        id: filter
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate \
+            "/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100" \
+            --jq '.[] | [.status, .filename, (.previous_filename // "")] | @tsv' \
+            > "$RUNNER_TEMP/pr-files.tsv"
+          node tools/ci/classifyChanges.mjs "$RUNNER_TEMP/pr-files.tsv" >> "$GITHUB_OUTPUT"
+
   check:
     name: ${{ matrix.name }}
+    needs: changes
+    if: needs.changes.outputs.others == 'true'
     runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
@@ -22,8 +51,8 @@ jobs:
             command: npm test
           - name: typecheck
             command: npm run typecheck
-          - name: prettier
-            command: npm run prettier:check
+          - name: prettier-others
+            command: npm run prettier:check:others
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Use Node.js 26
@@ -38,9 +67,33 @@ jobs:
         env:
           CI: true
 
+  prettier-archives:
+    name: prettier-archives
+    needs: changes
+    if: needs.changes.outputs.archives == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - name: npm ci
+        run: npm ci
+      - name: prettier-archives
+        run: npm run prettier:check:archives
+        env:
+          CI: true
+
   og-image:
     name: og-image
-    needs: check
+    needs: [changes, check]
+    if: |
+      always() &&
+      needs.changes.result == 'success' &&
+      needs.changes.outputs.added_archives == 'true' &&
+      (needs.check.result == 'success' || needs.check.result == 'skipped')
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
