@@ -69,6 +69,8 @@ jobs:
     name: prettier-archives
     needs: changes
     if: needs.changes.outputs.archives == 'true'
+    outputs:
+      added_archives: ${{ needs.changes.outputs.added_archives }}
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -111,13 +113,8 @@ jobs:
 
   og-image:
     name: og-image
-    needs: [changes, check, prettier-archives]
-    if: |
-      always() &&
-      needs.changes.result == 'success' &&
-      needs.changes.outputs.added_archives == 'true' &&
-      (needs.check.result == 'success' || needs.check.result == 'skipped') &&
-      (needs.prettier-archives.result == 'success' || needs.prettier-archives.result == 'skipped')
+    needs: prettier-archives
+    if: needs.prettier-archives.result == 'success' && needs.prettier-archives.outputs.added_archives == 'true'
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
