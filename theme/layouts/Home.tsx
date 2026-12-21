@@ -103,12 +103,15 @@ export function HomeLayout(_props?: { children?: unknown }) {
           <ul>
             <li>
               <a href="https://yamanoku.net">ポータルサイト</a>
+              ：基本情報と各ページへの導線をまとめたサイト
             </li>
             <li>
               <a href="https://records.yamanoku.net">Records</a>
+              ：これまでの登壇と発表資料をまとめたサイト
             </li>
             <li>
               <a href="https://portfolio.yamanoku.net">ポートフォリオ</a>
+              ：これまでの個人制作物・プロジェクトをまとめたサイト
             </li>
           </ul>
         </main>
