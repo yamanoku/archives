@@ -1,6 +1,5 @@
 name: archives-ci
 
-# 記事本文の確認。main への push では走らせない。
 on:
   pull_request:
     branches:

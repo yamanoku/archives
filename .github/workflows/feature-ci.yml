@@ -1,7 +1,5 @@
 name: feature-ci
 
-# サイト本体の確認。記事本文と OG 画像は archives-ci が見る。
-# main への push では走らせない。
 on:
   pull_request:
     branches:
