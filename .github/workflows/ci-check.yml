@@ -45,8 +45,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: build
-            command: npm run build
           - name: test
             command: npm test
           - name: typecheck
@@ -86,14 +84,40 @@ jobs:
         env:
           CI: true
 
+  build:
+    name: build
+    needs: [changes, check, prettier-archives, og-image]
+    if: |
+      always() &&
+      needs.changes.result == 'success' &&
+      needs.changes.outputs.others == 'true' &&
+      (needs.check.result == 'success' || needs.check.result == 'skipped') &&
+      (needs.prettier-archives.result == 'success' || needs.prettier-archives.result == 'skipped') &&
+      (needs.og-image.result == 'success' || needs.og-image.result == 'skipped')
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - name: npm ci
+        run: npm ci
+      - name: build
+        run: npm run build
+        env:
+          CI: true
+
   og-image:
     name: og-image
-    needs: [changes, check]
+    needs: [changes, check, prettier-archives]
     if: |
       always() &&
       needs.changes.result == 'success' &&
       needs.changes.outputs.added_archives == 'true' &&
-      (needs.check.result == 'success' || needs.check.result == 'skipped')
+      (needs.check.result == 'success' || needs.check.result == 'skipped') &&
+      (needs.prettier-archives.result == 'success' || needs.prettier-archives.result == 'skipped')
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
