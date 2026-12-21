@@ -1,12 +1,15 @@
-name: CI Check
+name: feature-ci
 
 on:
   pull_request:
     branches:
       - main
-  push:
-    branches:
-      - main
+    paths-ignore:
+      - 'src/archives/*.md'
+      - 'public/og-images/**'
+
+permissions:
+  contents: read
 
 jobs:
   check:
@@ -16,14 +19,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: build
-            command: npm run build
           - name: test
             command: npm test
           - name: typecheck
             command: npm run typecheck
           - name: prettier
-            command: npm run prettier:check
+            command: npm run prettier:check:feature
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Use Node.js 26
@@ -38,20 +39,20 @@ jobs:
         env:
           CI: true
 
-  og-image:
-    name: og-image
+  build:
+    name: build
     needs: check
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
       - name: Use Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-      - name: Check added archives have OG images
-        run: node tools/ogp/checkAddedOgImages.mjs
+          cache: npm
+      - name: npm ci
+        run: npm ci
+      - name: build
+        run: npm run build
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-          HEAD_SHA: ${{ github.sha }}
+          CI: true

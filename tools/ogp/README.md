@@ -58,7 +58,7 @@ Node.jsのテストランナーを活用しています。
 
 ## 追加記事のOG画像チェック
 
-`CI Check` の `check` のあと、`og-image` ジョブが追加された記事に対応する PNG がコミットされているかを見る。ローカルでは:
+`archives-ci` の `prettier-archives` のあと、`og-image` ジョブが追加された記事に対応する PNG がコミットされているかを見る。追加がなければその場で成功する。ローカルでは:
 
 ```bash
 npm run checkAddedOgImage
