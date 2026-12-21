@@ -1,0 +1,60 @@
+name: feature-ci
+
+# サイト本体の確認。記事本文と OG 画像は archives-ci が見る。
+# main への push では走らせない。
+on:
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - 'src/archives/*.md'
+      - 'public/og-images/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: test
+            command: npm test
+          - name: typecheck
+            command: npm run typecheck
+          - name: prettier
+            command: npm run prettier:check:feature
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - name: npm ci
+        run: npm ci
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.command }}
+        env:
+          CI: true
+
+  build:
+    name: build
+    needs: check
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - name: npm ci
+        run: npm ci
+      - name: build
+        run: npm run build
+        env:
+          CI: true
