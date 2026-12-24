@@ -33,12 +33,12 @@ https://github.com/oxc-project/oxc/pull/21700
 2. 設定で `svelte: true` にする。未指定の `.svelte` はスキップされる
 
 ```ts
-import { defineConfig } from "vite-plus";
+import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
- fmt: {
-   svelte: true,
- },
+  fmt: {
+    svelte: true,
+  },
 });
 ```
 
