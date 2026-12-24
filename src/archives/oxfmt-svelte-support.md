@@ -32,7 +32,7 @@ https://github.com/oxc-project/oxc/pull/21700
 1. v5以降の `svelte`（`svelte/compiler`）をインストールする
 2. 設定で `svelte: true` にする。未指定の `.svelte` はスキップされる
 
-```ts:vite.config.ts
+```ts
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
