@@ -47,9 +47,7 @@ npm install --save-dev typescript@^7.1 @sveltejs/ts-content-mapper
 
 ```json
 {
-  "contentMappers": [
-    { "package": "@sveltejs/ts-content-mapper" },
-  ]
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
 }
 ```
 
