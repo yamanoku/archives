@@ -45,6 +45,11 @@ const parser = loadDefaultJapaneseParser();
         },
         parsedTitle,
       );
+      // タイトルに使う文字を含むWebフォント（サブセット）の読み込みを待つ
+      await page.evaluate(async (text) => {
+        await document.fonts.load(`800 1rem "Noto Sans JP"`, text);
+        await document.fonts.ready;
+      }, title);
       // スクリーンショットを撮る
       await page.screenshot({
         path: join(ogImagesDir, `${mdFilename.replace('.md', '')}.png`),
