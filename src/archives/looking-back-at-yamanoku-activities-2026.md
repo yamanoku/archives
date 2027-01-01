@@ -1,7 +1,7 @@
 ---
 title: yamanokuの2026年を振り返る
 description: yamanokuの2026年を振り返った話
-date: 2026-12-30
+date: 2026-12-31
 author: yamanoku
 source: weblog.yamanoku.net
 category: retrospective
@@ -42,7 +42,7 @@ noindex: true
 - Vue Fes Japan 2026のサイトリポジトリに初コントリビュート
   - CSpell設定と@nuxt/a11yの追加をした
 - 流山.devの決起会へ参加
-- お元気ですか.fm vol.40公開と併せて**[YouTubeチャンネル](https://www.youtube.com/@ogenkidesuka-fm)も開設した**  
+- お元気ですか.fm vol.40公開と併せて **[YouTubeチャンネル](https://www.youtube.com/@ogenkidesuka-fm)も開設した**  
   <Tweet url="https://x.com/ogenkidesuka_fm/status/2016671201784189027" />
 - 妻が有給だったので、一緒にしゃぶ葉の平日ランチに行ってみる
 - chibivue landのチャンネルに **#output** というアウトプット宣伝（自薦・他薦）ができるところを作ってみた
