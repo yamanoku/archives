@@ -300,8 +300,8 @@ noindex: true
 - 東葛.dev #12に参加
 - 毬藻カーニバル2026の終盤だけ参加・視聴
 <Tweet url="https://x.com/yamanoku/status/2077253352078074020" />
-- HTML Night in Tokyoの勉強会会場の申請依頼・ゲスト登壇依頼のために企画書を作成し登壇打診  
-- ChatGPT Images 2.0で勉強会サムネイルを作成  
+- HTML Night in Tokyoの勉強会会場の申請依頼・ゲスト登壇依頼のために企画書を作成し登壇打診
+- ChatGPT Images 2.0で勉強会サムネイルを作成
 - 満員御礼につき増席
 - 注文していたあめちゃんのINTERNET YAMERO verフィギュアが届いた
   - ![画像](https://weblog.yamanoku.net/gyazo/a750ab3f6cc0fdf0c0350e2ecf00db2e.png)
